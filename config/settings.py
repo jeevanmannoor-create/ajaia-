@@ -11,28 +11,17 @@ SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "dev-only-change-this-before-deploym
 if not DEBUG and SECRET_KEY == "dev-only-change-this-before-deployment":
     raise RuntimeError("Set DJANGO_SECRET_KEY to a unique secret in production.")
 
+
 ALLOWED_HOSTS = [
     "localhost",
     "127.0.0.1",
+    "ajaianew.onrender.com",
     "ajaianew.vercel.app",
-    "ajaianew-jj1-40f7.vercel.app",
-    "ajaianew-dwwhx0v11-jj1-40f7.vercel.app",
 ]
 
-# Include Vercel deployment URLs
-for env_name in [
-    "VERCEL_URL",
-    "VERCEL_BRANCH_URL",
-    "VERCEL_PROJECT_PRODUCTION_URL",
-    "DJANGO_ALLOWED_HOSTS",
-]:
-    value = os.getenv(env_name, "")
-    for host in value.split(","):
-        host = host.strip()
-        if host:
-            host = host.replace("https://", "").replace("http://", "").split("/")[0]
-            if host not in ALLOWED_HOSTS:
-                ALLOWED_HOSTS.append(host)
+
+
+
 
 INSTALLED_APPS = [
     "django.contrib.admin", "django.contrib.auth", "django.contrib.contenttypes",
