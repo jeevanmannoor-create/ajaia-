@@ -16,7 +16,7 @@ ALLOWED_HOSTS = [
     "127.0.0.1",
     "ajaianew.vercel.app",
     "ajaianew-jj1-40f7.vercel.app",
-    "https://ajaianew-dwwhx0v11-jj1-40f7.vercel.app",
+    "ajaianew-dwwhx0v11-jj1-40f7.vercel.app",
 ]
 
 # Include Vercel deployment URLs
