@@ -14,7 +14,7 @@ if not DEBUG and SECRET_KEY == "dev-only-change-this-before-deployment":
 
 ALLOWED_HOSTS = [
 
-    "ajaianew.onrender.com",
+    "ajaianew.onrender.com", "localhost",
 
 ]
 
