@@ -12,7 +12,8 @@ if not DEBUG and SECRET_KEY == "dev-only-change-this-before-deployment":
     raise RuntimeError("Set DJANGO_SECRET_KEY to a unique secret in production.")
 
 ALLOWED_HOSTS = [host.strip() for host in os.getenv(
-    "DJANGO_ALLOWED_HOSTS", "localhost,127.0.0.1"
+    "DJANGO_ALLOWED_HOSTS",
+    "localhost,127.0.0.1,ajaianew.vercel.app"
 ).split(",") if host.strip()]
 
 INSTALLED_APPS = [
