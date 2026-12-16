@@ -6,12 +6,10 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 def env_bool(name, default=False):
     return os.getenv(name, str(default)).strip().lower() in {"1", "true", "yes", "on"}
 
-DEBUG = env_bool("DJANGO_DEBUG", True)
+DEBUG = env_bool("DJANGO_DEBUG", False)
 SECRET_KEY = os.getenv("DJANGO_SECRET_KEY", "dev-only-change-this-before-deployment")
 if not DEBUG and SECRET_KEY == "dev-only-change-this-before-deployment":
     raise RuntimeError("Set DJANGO_SECRET_KEY to a unique secret in production.")
-
-import os
 
 ALLOWED_HOSTS = [
     "localhost",
@@ -19,14 +17,20 @@ ALLOWED_HOSTS = [
     "ajaianew.vercel.app",
 ]
 
-# Add any additional hosts from environment variables
-extra_hosts = os.getenv("DJANGO_ALLOWED_HOSTS", "")
-
-ALLOWED_HOSTS.extend([
-    host.strip()
-    for host in extra_hosts.split(",")
-    if host.strip()
-])
+# Include Vercel deployment URLs
+for env_name in [
+    "VERCEL_URL",
+    "VERCEL_BRANCH_URL",
+    "VERCEL_PROJECT_PRODUCTION_URL",
+    "DJANGO_ALLOWED_HOSTS",
+]:
+    value = os.getenv(env_name, "")
+    for host in value.split(","):
+        host = host.strip()
+        if host:
+            host = host.replace("https://", "").replace("http://", "").split("/")[0]
+            if host not in ALLOWED_HOSTS:
+                ALLOWED_HOSTS.append(host)
 
 INSTALLED_APPS = [
     "django.contrib.admin", "django.contrib.auth", "django.contrib.contenttypes",
