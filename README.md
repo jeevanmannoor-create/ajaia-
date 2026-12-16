@@ -109,3 +109,4 @@ See [ARCHITECTURE.md](ARCHITECTURE.md) and [AI_WORKFLOW.md](AI_WORKFLOW.md) for 
 
 The Render blueprint intentionally expects an externally provisioned PostgreSQL `DATABASE_URL` (for example, a persistent managed PostgreSQL service you select). This avoids relying on an ephemeral SQLite file or an expiring platform-provided database. Confirm the database provider's free-tier persistence/limits before using it for reviewer data.
 # ajaia
+# ajaia-
