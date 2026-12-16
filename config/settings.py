@@ -14,7 +14,7 @@ if not DEBUG and SECRET_KEY == "dev-only-change-this-before-deployment":
 ALLOWED_HOSTS = [
     "localhost",
     "127.0.0.1",
-    "ajaianew.vercel.app",
+    "ajaianew-jj1-40f7.vercel.app",
 ]
 
 # Include Vercel deployment URLs
